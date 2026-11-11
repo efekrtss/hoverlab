@@ -51,3 +51,4 @@ Arayüz metinleri Türkçe yazılır; İngilizce karşılıkları `src/js/i18n.j
 ## Uygunluk kuralları
 
 Parça uyumu denetimleri `src/js/compat.js` içindedir. Yeni bir gövde ya da ESC eklerken `FRAME_INFO` (en büyük pervane, kol sayısı) ve `ESC_INFO` (hücre aralığı, fırçalı/fırçasız, kanal sayısı) tablolarına da satır ekle. Metinler `tl('Türkçe', 'English')` ile iki dilde yazılır.
+
