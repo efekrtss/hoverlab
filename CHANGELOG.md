@@ -1,5 +1,82 @@
 # Değişiklik günlüğü
 
+## 2.25.0 — konu konu anlatım, şekil, sorular ve konu PDF'leri (1. aşama: 15 ayrıntılı ders)
+- **96 konunun her birine** ek anlatım paragrafı ve cevaplı 3 soru (kolay, orta, uygulama); toplam 288 yeni soru. Sorular ve çözümler
+  HoverLab tarafından yazıldı. Veri `src/js/topics.js` (LS_TOPIC, LS_FIGS)
+- **63 şekil** matplotlib ile çizildi (`scripts/figures.py`, `npm run figures` → `assets/dersler/fig/`): teğet ve Riemann toplamları, Taylor
+  polinomları, yörüngeler, alan çizgileri, RC dolması, rezonans eğrileri, özvektörler, en küçük kareler, normal dağılım ve merkezi limit,
+  kiriş ve kafes diyagramları, gerilme–şekil değiştirme, standart atmosfer, kaldırma eğrisi, kök yer eğrisi, Bode, Runge olgusu, Euler kararlılığı…
+  Etiketler sembol ve sayı; iki dil aynı şekli kullanır
+- **Konu PDF'leri:** her konu için Türkçe ve İngilizce ayrı PDF (anlatım, formül, şekil, çözümlü örnek, sorular, ayrı sayfada cevaplar):
+  `assets/dersler/konu/<ders>-<no>-<tr|en>.pdf`, 192 dosya. Ders notu PDF'leri de ek anlatım ve şekillerle yeniden üretildi
+- Sitede her konu kartının altında "Konu anlatımı · şekil · 3 soru" açılır bölümü ve konu PDF'i bağlantısı
+
+## 2.24.0 — ana sayfa bölüm odaklı; yapay zekâ ve yeni bölümler
+- **Ana sayfa bölüm seçimiyle başlıyor:** 32 bölüm 6 alanda (Bilgisayar ve Yapay Zekâ; Elektrik, Elektronik ve Kontrol; Makine, Havacılık ve Ulaşım;
+  İnşaat ve Yer Bilimleri; Kimya, Malzeme ve Biyo; Endüstri, Fizik ve Matematik). Bir bölüme tıklayınca dersleri sınıf sınıf açılıyor
+- **Atölye araçları bölümlere bağlandı:** her bölüm sayfasında "Atölyede dene" (ör. Kontrol ve Otomasyon → kontrol laboratuvarı, drone, robot kol, araba);
+  ana sayfadaki araç kartlarında da ilgili bölümler yazıyor. Araçlar "Tasarım ve simülasyon" ve "Laboratuvar" başlıkları altında
+- **10 yeni bölüm:** Yapay Zekâ, Veri Bilimi ve Analitiği, Siber Güvenlik, Bilişim Sistemleri, Kontrol ve Otomasyon, Elektronik ve Haberleşme,
+  Biyomühendislik, İmalat, Fizik ve Matematik Mühendisliği; 43 yeni ders (derin öğrenme, doğal dil işleme, bilgisayarlı görü, pekiştirmeli öğrenme,
+  üretken yapay zekâ ve büyük dil modelleri, MLOps, kriptografi, modern ve doğrusal olmayan kontrol, kuantum mekaniği …). Toplam 224 ders
+- "Dersler" modülünün adı "Bölümler ve dersler" oldu; 64 bölüm rehberi PDF'i
+
+## 2.23.0 — Dersler: bütün mühendislik bölümleri ve ders arama
+- **22 mühendislik bölümü, 181 ders:** önce bölüm seçiliyor, sonra dersler 1-4. sınıf olarak listeleniyor. Yeni `src/js/curriculum.js`
+  (LS_BRIEF: 166 kısa ders, LS_DEPTS: bölümler). Ders listeleri yerleşik lisans programları referans alınarak derlendi
+- **Arama:** üstteki kutudan ders ya da bölüm aranıyor; Türkçe harf yazmadan da buluyor (ör. "isil" → Isıl İşlem), konuların içinde de arıyor
+- **Kısa ders sayfası:** tanıtım, ana konular ve "bu dersi alan bölümler". On beş ayrıntılı ders araçları, alıştırmaları ve PDF'leriyle aynı
+- **Bölüm ders rehberi PDF'leri:** her bölüm için dört yıllık ders listesi, tanıtımları ve konularıyla (`assets/dersler/bolum-<id>-<tr|en>.pdf`)
+- Kurum adları sayfadan ve PDF'lerden kaldırıldı; referans yalnızca içerik hazırlanırken kullanılıyor
+
+## 2.22.0 — yeni logo: kanatlı işaret
+- "H" monogramı yerine kanatlı işaret: sol kanat kırmızı, sağ kanat petrol yeşili, arka kenarları tüy tüy; ortada mürekkep renkli gövde
+  (koyu temada ve koyu alt bilgide krem). Renkler ve tema aynı
+- Açılış ekranında kanatlar üç kez çırpılır; her aşağı vuruşta işaret hafifçe yükselir. Ana sayfadaki büyük işaret iki kez çırpıp
+  süzülmeye geçer; menüdeki logonun üzerine gelince bir kez çırpar. "Hareketi azalt" ayarında hepsi durağan
+- Favicon ve PDF ders notlarının kapakları yeni işaretle yenilendi
+- PDF ders notlarında ODTÜ eşlemesi gösterilmiyor; yalnızca MIT karşılığı (varsa) yazıyor. Sitedeki ders başlığında iki eşleme de duruyor
+
+## 2.21.0 — yeni logo: havada duran "H"
+- Kesişen daireler başka bir üniversite logosuna benzediği için kaldırıldı. Yeni işaret "H" monogramı: sol çubuk kırmızı, sağ çubuk
+  petrol yeşili, orta çizgi (mürekkep) iki çubuğa da değmeden ortanın üstünde havada asılı; altında soluk gölgesi
+- Renkler ve tema aynı. Açılış ekranında çubuklar aşağıdan yükselir, orta çizgi yukarıdan inip yerinde süzülür; ana sayfadaki büyük
+  işaret de aynı hareketle gelir ve orta çizgi hafifçe süzülmeye devam eder ("hareketi azalt" ayarında durağan)
+- Favicon ve PDF ders notlarının kapakları yeni işaretle yenilendi
+
+## 2.20.0 — yeni marka: kesişen daireler
+- **Logo:** kesişen kırmızı (#B83337) ve petrol yeşili (#377873) daireler, kesişimde mürekkep (#17181C). Kelime markası sıkı, kalın grotesk:
+  "Hover" kırmızı, "Lab" yeşil. Favicon da yenilendi
+- **Renkler tek yerden:** `SITE_BRAND.colors` (src/js/brand.js) sitenin bütün vurgu renklerini, açılış ekranını ve PDF'leri belirliyor
+- **Tema:** krem zemin (#F4EFE7) ve mürekkep yazı; birincil vurgu kırmızı, ikincil petrol yeşili; bölüm çizgileri kırmızı-yeşil ayrık.
+  Üst menü zemin renginde, alt bilgi mürekkep renginde. Koyu tema aynı paletin açık tonlarıyla
+- **Açılış ekranı:** daireler iki yandan kayarak kesişir, kesişim koyulaşır, ardından kelime markası ve slogan gelir
+- **Ana sayfa:** sağda büyük marka daireleri (girişte aynı hareketle gelir)
+- **PDF ders notları** yeni kapak ve renklerle yeniden üretildi; yazdırılabilir drone raporu da marka renklerine geçti
+
+## 2.19.0 — Dersler: ODTÜ ve MIT müfredatı, PDF ders notları
+- **Müfredat referansı:** ders listesi ODTÜ Makine Mühendisliği ve MIT Havacılık ve Uzay Mühendisliği (Course 16) programları referans alınarak
+  genişletildi; her dersin başında iki programdaki karşılık gelen ders kodu yazıyor (ör. Statik: ODTÜ ME 205 · MIT 16.001)
+- **8 yeni ders (toplam 15):** Olasılık ve İstatistik, Statik, Dinamik, Mukavemet, Termodinamik, Akışkanlar Mekaniği ve Aerodinamik,
+  Kontrol Sistemleri, Sayısal Yöntemler. Dersler "Temel bilimler" ve "Mühendislik dersleri" diye iki gruba ayrıldı
+- **Yeni etkileşimli araçlar:** basit kiriş tepkileri ve moment diyagramı, Euler / RK4 kararlılık karşılaştırması, ölçüm gürültüsü ve ortalama alma
+- **Alıştırmalar:** her derste 3-4 soru, cevaplar "Cevabı göster" ile açılıyor
+- **İndirilebilir PDF ders notları:** her ders için Türkçe ve İngilizce A4 PDF (kapak, müfredat tablosu, içindekiler, konu kartları, alıştırmalar,
+  ayrı sayfada cevaplar), `assets/dersler/` altında. `npm run pdf` (scripts/lesson-pdfs.mjs) ders verisinden ve marka ayarından üretir
+- Notların bu üniversitelerce hazırlanmadığı ve onaylanmadığı hem sayfada hem PDF'lerde belirtiliyor
+
+## 2.18.0 — yeni yazı tipleri
+- Başlıklar **Saira Semi Condensed** (dar, sert hatlı, havacılık havası), gövde **IBM Plex Sans**, sayılar ve kod **IBM Plex Mono**.
+  Sora, Source Sans 3, JetBrains Mono ve Instrument Serif kaldırıldı; grafiklerdeki tuval yazıları da yeni ailelere geçti
+
+## 2.17.0 — kurumsal tema ve açılış ekranı
+- **Açılış ekranı:** girişte lacivert zeminde logo çizilerek belirir, ad ve slogan gelir, ince bir çizgi dolar, sonra ekran yukarı kayar.
+  Oturum başına bir kez; tıklayınca ya da Esc/Enter ile geçilir; "hareketi azalt" ayarında kısa ve sade
+- **Marka tek yerden:** ad, iki renkli yazılışı, slogan ve logo `src/js/brand.js` içindeki `SITE_BRAND` nesnesinde. Menü, açılış ekranı,
+  alt bilgi ve sekme başlığı buradan dolar; logo SVG ya da resim dosyası olabilir
+- **Kurumsal tema:** koyu lacivert üst menü (büyük harfli bağlantılar, etkin sekmede alt çizgi), ana sayfada tam genişlik koyu karşılama
+  bölümü ve iki eylem düğmesi, büyük harfli bölüm/kart/sayfa başlıkları, keskin köşeler, tam genişlik lacivert alt bilgi
+
 ## 2.16.0 — tasarım sadeleştirmesi
 - **Ana sayfa:** modüller iki gruba ayrıldı ("Araçlar", "Laboratuvar ve öğrenme"). Kartlardaki çip yığınları tek satırlık özete indi;
   "yeni" rozeti yalnız en son eklenen modülde. Modül menüsü de aynı gruplarla

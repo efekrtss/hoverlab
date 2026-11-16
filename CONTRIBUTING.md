@@ -33,7 +33,7 @@ Arayüz metinleri Türkçe yazılır; İngilizce karşılıkları `src/js/i18n.j
 1. Geliştirirken `src/index.html`'i tarayıcıda aç; değişiklikler yenileyince görünür.
 2. Fizik modeline dokunduysan `npm test` çalıştır ve gerekiyorsa `tests/physics.test.mjs`'e test ekle.
 3. Açık ve koyu temada, telefon genişliğinde (≈400 px) kontrol et.
-4. Bitince `npm run build` çalıştır ve üretilen kök `index.html`'i de commit'e ekle.
+4. Bitince `npm run build` çalıştır ve üretilen kök `index.html`'i de commit'e ekle. Dersler içeriğini (`src/js/lessons.js`) değiştirdiysen `npm run pdf` ile `assets/dersler/` altındaki PDF'leri de yeniden üret.
 5. Renkleri `src/css/style.css` başındaki belirteçlerden (`--accent`, `--ink`…) al; sabit renk yazma.
 
 ## Dosya sırası

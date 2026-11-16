@@ -1,0 +1,17 @@
+{
+  "name": "hoverlab",
+  "version": "2.25.0",
+  "description": "Tarayıcıda atölye: drone, uçak ve VTOL tasarımı, 3B uçuş simülatörü kontrol laboratuvarı, robot araba, planör, robot kol ve teorik öğrenme",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "pdf": "node scripts/lesson-pdfs.mjs",
+    "figures": "python3 scripts/figures.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

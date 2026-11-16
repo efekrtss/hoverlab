@@ -48,6 +48,7 @@ Testleri çalıştırmak ve tek dosyalık sürüm üretmek için Node.js 18+ ger
 ```bash
 npm test          # fizik modeli testleri
 npm run build     # src/ → index.html (yayın sayfası) ve dist/hoverlab-offline.html (internetsiz)
+npm run pdf       # Dersler → assets/dersler/<ders>-<tr|en>.pdf (Chrome gerekir; ders içeriği değişince çalıştır)
 ```
 
 ## Yayına alma
