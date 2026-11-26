@@ -1,5 +1,70 @@
 # Değişiklik günlüğü
 
+## 2.30.0 — Kirscha · Devre modülü
+- **Kirscha · Devre** açıldı (Laboratuvar grubunda): breadboard'da devre kur, kablola, güç ver, ölç
+  - 830 delikli breadboard: a–e / f–j sütun şeritleri, dört ray; deliğin üstüne gelince bağlı delikler yanar
+  - Parçalar: direnç (renk bantlı), potansiyometre, seramik ve elektrolitik kondansatör, bobin, sigorta, akım kaynağı, diyot (1N4148/1N4007/1N5819),
+    zener, LED (6 renk), NPN/PNP (2N2222A, 2N3904, BC547B, TIP31C, 2N2907A, 2N3906, BC557B, TIP32C), N/P MOSFET (2N7000, IRLZ44N, IRF540N, BS250, IRF9540N),
+    op-amp (µA741, TL081, OP07; çift: LM358, TL072, NE5532, MCP6002), LM393 karşılaştırıcı, 555, 74HC lojik kapılar (00/08/32/86/04/14),
+    regülatör (7805/7809/7812/LM1117-3.3), ampul, buzzer, DC motor, 7 parçalı gösterge, basmalı düğme, sürgülü anahtar, LDR, NTC
+  - Bütün değerler kullanıcının: SI önekiyle yazılır (4,7k · 100n · 4k7), modeller seçilebilir, β ve eşik gerilimi değiştirilebilir
+  - Masa aletleri: DC güç kaynağı (CV/CC), simetrik ± kaynak, pil (7 tür), sinyal üreteci (sinüs/kare/üçgen/testere), multimetre (V⎓, V~, A⎓, A~, Ω),
+    iki kanallı tetikli osiloskop (yavaş zaman tabanında yuvarlanan ekran; tepe-tepe, ortalama, etkin değer, frekans)
+  - Çözücü: düğüm gerilimi yöntemi (MNA), Newton-Raphson, BDF2 zaman adımı; op-amp kazanç, GBW, yükselme hızı ve ray sınırıyla
+  - Denetim: aşırı güç, LED aşırı akımı, ters elektrolitik, gerilim sınırı, beslemesiz entegre, boşta CMOS girişi, kısa devre, akım sınırı
+  - 21 hazır modül: RC/RLC/2 katlı pasif filtreler, gerilim bölücü, Sallen-Key alçak/yüksek geçiren, aktif alçak geçiren, çok geri beslemeli band geçiren,
+    evirici/evirmeyen yükselteç, integratör, yarım dalga ve köprü doğrultucu, zener, 7805, transistörle LED, ortak emetörlü yükselteç, 555 LED, RC dolma, NAND.
+    Ölçü aletleri bağlı gelir; formül tahtadaki güncel değerlerle hesaplanır
+  - Frekans cevabı (Bode): genlik ve faz, −3 dB frekansı, bant genişliği
+  - Geri al / yinele, dışa / içe aktarma (JSON), kısayollar; "Hesap nasıl yapılıyor?" yan paneli
+- 11 yeni test (SI okuma, bölücü, RC, LED, CC, ohmmetre, op-amp kazancı, RC kesim, 555 frekansı, bütün hazır modüller, parça tanımları)
+
+## 2.29.0 — Katyusha · Roket modülü, kalıcı modül adları, TEKNOFEST hazırlık
+- **Katyusha · Roket** açıldı (eski "yakında" kartlarının yerine): katı yakıtlı, su roketi ve iki kademeli roket tek modülde
+  - 22 sertifikalı motor (A'dan M sınıfına; thrustcurve.org verisi, eğriler sertifikalı toplam itkiye ölçekli)
+  - Burun (5 şekil), gövde, kanatçık, malzeme ve et kalınlığından kütle; Barrowman ile basınç merkezi; kalkışta ve yanma sonunda kararlılık payı
+  - Bileşen bazlı sürükleme (sürtünme, taban, kanatçık kenarı, transonik dalga) ya da elle Cd; ISA atmosferi, rüzgâr profili
+  - 2B RK4 uçuş: rampa çıkış hızı, apoje, Mach, ivme, en uygun motor gecikmesi; motor gecikmesi / apojede / çift ayrılma; iniş hızı ve sürüklenme
+  - Su roketi: su ve hava evresi (adyabatik, kısılmalı nozul akışı); kademeli: ayrılma, ateşleme gecikmesi, roket denklemiyle Δv
+  - Yan kesit (CG / CP işaretli), 3B atış (alev, paraşütler, iz), grafikler, olay çizelgesi, denetimler ve risk puanı
+  - Akıllı tasarımcı: hedef irtifaya en uygun 3 motor; iniş ve model uydu hesabı (iki aşamalı iniş, gereken paraşüt çapı)
+  - "Hesap nasıl yapılıyor?" yan paneli: her formül, varsayım ve sınır
+- **Kalıcı modül adları:** Queen · Drone, Katyusha · Roket, Aurora · Uçak & VTOL, Selene · Planör, Tessa · Araba, Ada · Robot kol, Nova · Kontrol lab, Atlas · Teori
+- **TEKNOFEST hazırlık sayfası:** roket (lise, orta irtifa, yüksek irtifa), İHA (döner, sabit kanat), model uydu, kara aracı.
+  Şablonlar kendi modüllerinde kayıtlı; şartname değerleri düzenlenebilir (varsayılanlar örnektir), tasarım anında denetlenir. Resmi araç değildir
+- Ortak yan panel (`workshop/drawer.js`); 10 yeni test (motor verisi, Barrowman, enerji korunumu, paraşüt dengesi, su roketi, kademe, model uydu, şablonlar)
+
+## 2.28.0 — kurulabilir uygulama (PWA), sade ana sayfa
+- **Kurulabilir uygulama:** Chrome/Edge'de "Uygulamayı yükle" (sol çubukta). Kendi penceresi ve simgesiyle açılır, internetsiz de çalışır
+- **Güncellemeler kendiliğinden gelir:** sayfa internet varken her zaman ağdan yüklenir; önbellek yalnız internetsizken kullanılır.
+  Uygulama açıkken yeni sürüm yayınlanırsa "Yeni sürüm hazır · Yenile" uyarısı. Önbellek adı build'de sürüm + içerik özetinden üretilir,
+  eski önbellekler silinir. Ders PDF'leri önbelleğe alınmaz
+- **Ana sayfa sadeleşti:** modül kartları kompakt (simge, ad, etiketler), sayılar ve grafik yalnız İlerlemem'de, dersler kutusu yalnız arama
+- "Ücretsiz · kurulum yok · tarayıcıda çalışır" gibi tanıtım yazıları kaldırıldı
+
+## 2.27.0 — pano (dashboard) düzeni: sol çubuk, bento ana sayfa, Kaydedilenler ve İlerlemem
+- **Üst menü kalktı, solda koyu simge çubuğu geldi.** Ana sayfa, simülasyon modülleri, laboratuvar, dersler, Kaydedilenler, İlerlemem; altta tema
+  (açık/koyu, artık elle seçilebilir) ve dil. Simgenin üzerine gelince adı çıkar. Telefonda çubuk alta iner
+- Modül içi bölümler (Simülasyon, Tasarım, Görev, PID…) sayfanın üstünde yapışkan sekme şeridi oldu
+- **Ana sayfa bento pano:** karşılama kartı ve "kaldığın yerden devam"; önce simülasyon modülleri, sonra **Roket** grubu
+  (model roket, su roketi, kademeli roket; "Yakında", açılamaz), laboratuvar; sayılar ve haftalık çubuk grafik; dersler en altta arama kutusuyla
+- **Kaydedilenler:** drone tasarımları ve kaydedilen dersler tek sayfada, sağda koleksiyonlar. Ders sayfalarına "Kaydet" düğmesi
+- **İlerlemem:** açılan ders, bakılan cevap, kayıtlı tasarım, aktif gün; haftalık grafik, en çok kullanılan modüller, son etkinlik; isteğe bağlı ad
+  (selamlamada kullanılır). Hepsi yalnız tarayıcıda (localStorage)
+- Kod: `core/store.js`, `core/theme.js`, `workshop/shell.js`, `widgets.js`, `home.js`, `modules/rocket.js`, `saved.js`, `progress.js`;
+  `wsRegister({soon:true})` ile "yakında" modüller; `wsOnPage()` sayfa kancası. Renkler değişmedi (krem / kırmızı / petrol yeşili)
+
+## 2.26.0 — neumorphism tasarım dili ve modüler kod yapısı
+- **Yeni görünüm: neumorphism (yumuşak arayüz).** Zemin, kart ve düğmeler marka kremi (#F4EFE7) üzerinde aynı renkte; derinliği
+  açık/koyu gölge çifti veriyor. Kartlar, düğmeler, menü ve kartlar kabarık; girdiler, değer kutuları, sekme rayları ve seçili düğmeler gömük.
+  Metin, tablo ve grafik içleri düz ve yüksek kontrastlı (dengeli kullanım). Koyu temada aynı dil koyu zeminde (#1F2125)
+- Alt bilgi ve açılış ekranı artık zemine uyuyor; logo kabarık bir diskin içinde. Ana sayfa karşılamasındaki işaret de diskte
+- **CSS modüler:** tek `style.css` (üst üste binmiş 4 tema bloğu) yerine `src/css/main.css` → `tokens`, `base`, `layout`,
+  `components/*`, `modules/*`. Tüm renk ve gölgeler `tokens.css`'te belirteç; `build.mjs` @import'ları tek stil bloğuna gömüyor
+- **JS modüler:** `src/js/core/`, `src/js/workshop/`, `src/js/modules/<modül>/` klasörleri. Modüller kendilerini `wsRegister()` ile
+  (`core/registry.js`) kendi dosyalarında kaydediyor; `workshop.js`'teki elle tutulan MODULES / WS_ICONS listesi kalktı.
+  Yeni modül eklemenin adımları CONTRIBUTING.md'de
+
 ## 2.25.0 — konu konu anlatım, şekil, sorular ve konu PDF'leri (1. aşama: 15 ayrıntılı ders)
 - **96 konunun her birine** ek anlatım paragrafı ve cevaplı 3 soru (kolay, orta, uygulama); toplam 288 yeni soru. Sorular ve çözümler
   HoverLab tarafından yazıldı. Veri `src/js/topics.js` (LS_TOPIC, LS_FIGS)

@@ -63,29 +63,34 @@ Kendi kopyanı yayınlıyorsan `src/js/app.js` başındaki `SITE_URL` ve `REPO_U
 
 ```
 index.html              Yayın sayfası (üretilir; doğrudan düzenleme)
+sw.js, manifest.webmanifest  Kurulabilir uygulama (PWA) dosyaları (üretilir; kaynak src/pwa/)
+src/pwa/                sw.js (service worker şablonu), manifest.webmanifest
+assets/app/             Uygulama simgeleri (icon.svg kaynak; 512/192/180 px PNG)
 src/index.html          Geliştirme sayfası: kaynakları ayrı ayrı yükler
-src/css/style.css       Tüm stiller (açık/koyu tema belirteçleri en üstte)
-src/js/core.js          Ortak yardımcılar
-src/js/workshop.js      Atölye: modül kaydı, sayfa geçişi, ortak grafik ve kaydırıcı  ← yeni modül eklemek için burası
-src/js/control.js       Kontrol laboratuvarı: PID, LQR, MPC, bulanık, kayan kip, Bode, Kalman
-src/js/car.js           Arduino / ESP32 araba hesaplayıcı, akıllı tasarımcı ve kod üretici
-src/js/glider.js        Planör hesaplayıcı (kutupsal eğri, termik)
-src/js/arm.js           Robot kol hesaplayıcı (eklem torku, ters kinematik)
-src/js/theory.js        Teorik öğrenme içeriği  ← konu eklemek için burası
-src/js/lessons.js       Dersler: konu kartları ve etkileşimli araçlar  ← ders eklemek için burası
-src/js/view3d.js        Modüllerin ortak 3B görüntüleyicisi
-src/js/catalog.js       Bileşen kataloğu ve hazır şablonlar  ← parça eklemek için burası
-src/js/physics.js       Motor–pervane–batarya modeli (DOM kullanmaz, test edilir)
-src/js/ui.js            Tasarım arayüzü, arama, sonuçlar, grafik
-src/js/flight.js        Uçuş dinamiği
-src/js/scene3d.js       3B sahne ve 2B kuvvet şeması
-src/js/pid.js           PID laboratuvarı ve ESP32 kod üretici
-src/js/standcal.js      Test standı kalibrasyonu (ölçümden Cₜ / Cₚ uydurma)
-src/js/mission.js       Görev planlayıcı (ileri uçuş, rüzgâr, batarya tüketimi)
-src/js/plane.js         Uçak ve VTOL hesaplayıcı (kanat, sürükleme kutupsalı, ileri hızda pervane)
-src/js/plane3d.js       Uçak & VTOL sayfası: 3B model, uçuş fiziği ve sayfa geçişi
-src/js/istanbul.js      3B İstanbul sahnesi
-src/js/app.js           Döngü, kayıt, paylaşım, başlatma
+src/css/main.css        Stil giriş dosyası: aşağıdaki katmanları sırayla @import eder
+src/css/tokens.css      Renk, neumorphism gölgeleri, köşe ve yazı belirteçleri (açık + koyu)  ← tasarımı değiştirmek için burası
+src/css/base.css        Sıfırlama, gövde, vurgu, erişilebilirlik
+src/css/layout.css      Sayfa iskeleti ve başlıklar
+src/css/components/     Ortak parçalar: düğme, form, kart/kuyu, çekmece, sol çubuk (shell), pano (dashboard), alt bilgi, açılış ekranı
+src/css/modules/        Modüle özgü stiller (home, drone, mission, pid, plane, control, theory, lessons, saved, progress)
+src/js/core/            brand.js (marka), theme.js (açık/koyu tercih), core.js (yardımcılar), registry.js (modül kaydı),
+                        store.js (tarayıcıdaki kişisel veriler: etkinlik, yer imleri, ad), i18n.js (dil)
+src/js/workshop/        pwa.js (service worker kaydı, "Yükle" düğmesi, "Yeni sürüm hazır" uyarısı), workshop.js (yönlendirici, modül grupları WS_GROUPS, ortak grafik/kaydırıcı), view3d.js (ortak 3B görüntüleyici),
+                        shell.js (sol çubuk + bölüm sekmeleri), widgets.js (pano parçaları), home.js (ana sayfa panosu)
+src/js/modules/rocket/  Katyusha · Roket: module.js (kayıt), motors.js (sertifikalı motorlar, thrustcurve.org), catalog.js (malzeme,
+                        paraşüt, parça, hazır tasarım), physics.js (atmosfer, CG, Barrowman CP, sürükleme, uçuş, su roketi, kademe, iniş),
+                        ui.js, view3d.js (3B atış), doc.js (hesap paneli), teknofest.js (roket ve model uydu şablonları)
+src/js/modules/circuit/ Kirscha · Devre: module.js (kayıt), solver.js (MNA, Newton, BDF2, AC tarama), parts.js (parça ve alet kütüphanesi),
+                        kits.js (hazır modüller), board.js (breadboard çizimi ve sürükle-bırak), ui.js (paneller, osiloskop, Bode), doc.js (hesap paneli)
+src/js/modules/teknofest.js  TEKNOFEST hazırlık sayfası: modüllerin kaydettiği şablonları toplar
+src/js/workshop/drawer.js    ortak yan panel (wsDrawer)
+src/js/modules/drone/   module.js (kayıt), catalog, physics, ui, compat, designer, report, standcal, compare,
+                        flight, scene3d, istanbul, pid, mission
+src/js/modules/plane/   module.js (kayıt), plane.js (hesaplayıcı), plane3d.js (3B uçuş)
+src/js/modules/         control.js, car.js, glider.js, arm.js, theory.js  (tek dosyalık modüller; kayıt dosyanın başında)
+                        saved.js (Kaydedilenler), progress.js (İlerlemem)
+src/js/modules/lessons/ curriculum.js (bölümler), topics.js (konu anlatımı), lessons.js (dersler sayfası)
+src/js/app.js           Döngü, kayıt, paylaşım, başlatma (en son yüklenir)
 vendor/                 three.js r128 (MIT)
 assets/                 Simge
 tests/                  node --test ile çalışan fizik testleri

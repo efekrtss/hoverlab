@@ -1,0 +1,17 @@
+{
+  "name": "HoverLab Atölye",
+  "short_name": "HoverLab",
+  "description": "Drone, uçak, planör, robot araba ve robot kol tasarım ve simülasyon atölyesi; kontrol laboratuvarı ve dersler.",
+  "lang": "tr",
+  "id": "./",
+  "start_url": "./#atolye",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4EFE7",
+  "theme_color": "#17181C",
+  "icons": [
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
