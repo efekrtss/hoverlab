@@ -6,7 +6,7 @@
  *   - Ders PDF'leri ve şekilleri (assets/dersler/) önbelleğe alınmaz; uygulama hafif kalır.
  *   - CACHE adı sürüm + içerik özetidir; build her değişiklikte yeni ad yazar, eski önbellekler silinir. */
 'use strict';
-const CACHE = 'hoverlab-v2.30.0-1aaa6eb4c2';
+const CACHE = 'hoverlab-v2.30.0-1aaa6eb4c2-desktop';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './vendor/three.min.js', './assets/favicon.svg', './assets/app/icon-192.png', './assets/app/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -24,6 +24,7 @@ self.addEventListener('message', e => { if (e.data === 'VERSION' && e.source) e.
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
+  if (r.cache === 'no-store' && r.mode !== 'navigate') return;
   const u = new URL(r.url);
   if (u.origin === location.origin && u.pathname.includes('/assets/dersler/')) return;
   if (r.mode === 'navigate') {

@@ -1,0 +1,37 @@
+{
+  "productName": "HoverLab",
+  "version": "2.33.0",
+  "identifier": "com.hoverlab.web",
+  "build": {
+    "frontendDist": "https://efekrtss.github.io/hoverlab/"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "HoverLab",
+        "url": "https://efekrtss.github.io/hoverlab/#atolye",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 640,
+        "minHeight": 480,
+        "devtools": false,
+        "dragDropEnabled": false
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    }
+  }
+}

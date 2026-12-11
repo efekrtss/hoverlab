@@ -1,0 +1,105 @@
+name: Masaüstü uygulaması
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['desktop-v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hoverlab-desktop-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            bundle: nsis
+            file: HoverLab-light-windows-x64-setup.exe
+          - os: macos-15
+            target: aarch64-apple-darwin
+            bundle: dmg
+            file: HoverLab-light-mac-arm64.dmg
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            bundle: dmg
+            file: HoverLab-light-mac-x64.dmg
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop/launcher
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rust hedefi
+        run: |
+          rustup target add "${{ matrix.target }}"
+          if ($LASTEXITCODE -ne 0) { throw 'Rust hedefi kurulamadı.' }
+      - name: Simge ve kurulum paketi
+        run: |
+          npx --yes @tauri-apps/cli@2.9.6 icon ../../assets/app/icon-512.png
+          if ($LASTEXITCODE -ne 0) { throw 'Simge üretilemedi.' }
+          npx --yes @tauri-apps/cli@2.9.6 build --target "${{ matrix.target }}" --bundles "${{ matrix.bundle }}"
+          if ($LASTEXITCODE -ne 0) { throw 'Masaüstü derlemesi başarısız.' }
+      - name: Kurulum dosyasını doğrula
+        run: |
+          $file = "${{ matrix.file }}"
+          $extension = [IO.Path]::GetExtension($file)
+          $built = @(Get-ChildItem "src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.bundle }}" -File -Filter "*$extension")
+          if ($built.Count -ne 1) { throw "Tam bir kurulum dosyası bekleniyordu. Bulunan dosya sayısı $($built.Count)." }
+          if ($built[0].Length -le 0 -or $built[0].Length -gt 15MB) { throw "Paket boyutu sınır dışında ($($built[0].Length) bayt)." }
+          New-Item -ItemType Directory -Path out | Out-Null
+          Copy-Item -LiteralPath $built[0].FullName -Destination (Join-Path out $file)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.file }}
+          path: desktop/launcher/out/${{ matrix.file }}
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sürüm
+        id: version
+        shell: bash
+        run: |
+          version=$(node -p "require('./desktop/launcher/src-tauri/tauri.conf.json').version")
+          tag="desktop-v${version}"
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "$tag" ]]; then
+            echo "::error::Etiket paket sürümüyle eşleşmeli ($tag)"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          target_commitish: ${{ github.sha }}
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: HoverLab Masaüstü ${{ steps.version.outputs.tag }}
+          make_latest: true
+          fail_on_unmatched_files: true
+          files: |
+            out/HoverLab-light-windows-x64-setup.exe
+            out/HoverLab-light-mac-arm64.dmg
+            out/HoverLab-light-mac-x64.dmg
+          body: |
+            Windows 10/11 (x64), macOS Apple Silicon ve macOS Intel için kurucular.
+            Uygulama açılışta HoverLab web atölyesini yükler. İnternet bağlantısı gerekir.
+            Windows'ta WebView2 eksikse kurucu onu Microsoft'tan indirir.
+            Kurulum dosyaları yayıncı sertifikasıyla imzalanmamıştır.
